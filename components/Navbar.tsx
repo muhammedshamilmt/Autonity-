@@ -1,14 +1,16 @@
 import React from 'react';
 import { Zap } from 'lucide-react';
 
+type Page = 'home' | 'about' | 'integrations' | 'docs' | 'pricing' | 'features' | 'login' | 'signup' | 'contact' | 'changelog' | '404';
+
 interface NavbarProps {
-  onNavigate?: (page: 'home' | 'about' | 'integrations' | 'docs' | 'pricing' | 'features' | 'login' | 'signup') => void;
-  currentPage?: 'home' | 'about' | 'integrations' | 'docs' | 'pricing' | 'features' | 'login' | 'signup';
+  onNavigate?: (page: Page) => void;
+  currentPage?: Page;
 }
 
 const Navbar: React.FC<NavbarProps> = ({ onNavigate, currentPage = 'home' }) => {
   
-  const handleNavClick = (e: React.MouseEvent, page: 'home' | 'about' | 'integrations' | 'docs' | 'pricing' | 'features' | 'login' | 'signup') => {
+  const handleNavClick = (e: React.MouseEvent, page: Page) => {
     e.preventDefault();
     if (onNavigate) {
       onNavigate(page);

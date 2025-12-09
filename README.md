@@ -42,4 +42,45 @@ The codebase is organized for scalability and maintainability:
 │   ├── Integrations*.tsx# Integration library and details
 │   ├── PricingPage.tsx  # Pricing logic and tables
 │   ├── Auth*.tsx        # Login and Signup pages
-│   └──
+│   └── ...              # Other sections (Footer, CTA, etc.)
+├── App.tsx              # Main routing logic (Client-side)
+├── index.tsx            # Entry point
+└── index.html           # HTML template & Tailwind Config
+```
+
+## 🎨 Design System
+
+The project uses a custom Tailwind configuration injected via the HTML head:
+
+*   **Colors:**
+    *   **Background:** `#000000` (Pure Black) & `#0C0C0C` (Off-black for cards)
+    *   **Brand:** `#2e9e48` (Emerald Green) used for primary actions and glows.
+    *   **Text:** Zinc scale (`text-zinc-400`, `text-zinc-500`) for hierarchy.
+*   **Typography:** `Inter` font family for a clean, industrial aesthetic.
+*   **Effects:**
+    *   **Noise:** A subtle SVG noise overlay applied globally for texture.
+    *   **Glows:** Radial gradients used heavily to create lighting effects behind objects.
+
+## 🚀 Getting Started
+
+1.  **Installation:**
+    Ensure you have Node.js installed, then run:
+    ```bash
+    npm install
+    ```
+
+2.  **Development:**
+    Start the local development server:
+    ```bash
+    npm start
+    ```
+
+3.  **Build:**
+    Create a production-ready build:
+    ```bash
+    npm run build
+    ```
+
+---
+
+*Designed and engineered with precision.*

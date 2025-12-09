@@ -1,24 +1,20 @@
 import React, { useState } from 'react';
 import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import LogoTicker from './components/LogoTicker';
-import Features from './components/Features';
-import ProductShowcase from './components/ProductShowcase';
-import BentoGrid from './components/BentoGrid';
-import Integrations from './components/Integrations';
-import Testimonials from './components/Testimonials';
-import CallToAction from './components/CallToAction';
+import Landing from './pages/Landing';
 import Footer from './components/Footer';
-import AboutPage from './components/AboutPage';
-import IntegrationsPage from './components/IntegrationsPage';
-import DocsPage from './components/DocsPage';
-import PricingPage from './components/PricingPage';
-import FeaturesPage from './components/FeaturesPage';
-import ContactPage from './components/ContactPage';
-import ChangelogPage from './components/ChangelogPage';
-import NotFoundPage from './components/NotFoundPage';
-import LoginPage from './components/LoginPage';
-import SignupPage from './components/SignupPage';
+import CallToAction from './components/CallToAction';
+
+// Pages
+import About from './pages/About';
+import Integrations from './pages/Integrations';
+import Docs from './pages/Docs';
+import Pricing from './pages/Pricing';
+import Features from './pages/Features';
+import Contact from './pages/Contact';
+import Changelog from './pages/Changelog';
+import NotFound from './pages/NotFound';
+import Login from './pages/Login';
+import Signup from './pages/Signup';
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState<'home' | 'about' | 'integrations' | 'docs' | 'pricing' | 'features' | 'contact' | 'changelog' | '404' | 'login' | 'signup'>('home');
@@ -26,37 +22,27 @@ export default function App() {
   const renderContent = () => {
     switch (currentPage) {
       case 'features':
-        return <FeaturesPage />;
+        return <Features />;
       case 'about':
-        return <AboutPage />;
+        return <About />;
       case 'integrations':
-        return <IntegrationsPage />;
+        return <Integrations />;
       case 'docs':
-        return <DocsPage />;
+        return <Docs />;
       case 'pricing':
-        return <PricingPage />;
+        return <Pricing />;
       case 'contact':
-        return <ContactPage />;
+        return <Contact />;
       case 'changelog':
-        return <ChangelogPage />;
+        return <Changelog />;
       case 'login':
-        return <LoginPage onNavigate={setCurrentPage} />;
+        return <Login onNavigate={setCurrentPage} />;
       case 'signup':
-        return <SignupPage onNavigate={setCurrentPage} />;
+        return <Signup onNavigate={setCurrentPage} />;
       case '404':
-        return <NotFoundPage onGoHome={() => setCurrentPage('home')} />;
+        return <NotFound onGoHome={() => setCurrentPage('home')} />;
       default:
-        return (
-          <>
-            <Hero />
-            <LogoTicker />
-            <Features />
-            <ProductShowcase />
-            <BentoGrid />
-            <Testimonials />
-            <Integrations />
-          </>
-        );
+        return <Landing />;
     }
   };
 

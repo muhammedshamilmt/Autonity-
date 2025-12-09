@@ -3,13 +3,16 @@ import { Zap } from 'lucide-react';
 
 const Hero: React.FC = () => {
   // Generate random stars for the background
-  const stars = Array.from({ length: 20 }).map((_, i) => ({
+  const stars = Array.from({ length: 50 }).map((_, i) => ({
     id: i,
-    top: `${Math.random() * 50}%`, // Only in the top half
+    top: `${Math.random() * 100}%`,
     left: `${Math.random() * 100}%`,
-    size: Math.random() > 0.8 ? 'h-1 w-1' : 'h-0.5 w-0.5', // Mix of small and tiny stars
+    size: Math.random() > 0.7 ? 'h-1 w-1' : 'h-0.5 w-0.5',
     delay: `${Math.random() * 3}s`,
-    opacity: Math.random() * 0.5 + 0.2
+    duration: `${Math.random() * 3 + 2}s`, 
+    opacity: Math.random() * 0.5 + 0.3,
+    floatDuration: `${Math.random() * 10 + 15}s`, // 15-25s float duration
+    floatDelay: `${Math.random() * 10}s`
   }));
 
   return (
@@ -17,28 +20,36 @@ const Hero: React.FC = () => {
       
       {/* --- Background Elements --- */}
       
-      {/* 1. Star Field */}
-      <div className="absolute inset-0 z-0 pointer-events-none">
+      {/* 1. Star Field with Float */}
+      <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
         {stars.map((star) => (
           <div 
             key={star.id}
-            className={`absolute bg-white rounded-full animate-twinkle ${star.size}`}
+            className="absolute animate-float"
             style={{ 
-              top: star.top, 
-              left: star.left, 
-              animationDelay: star.delay,
-              opacity: star.opacity 
+               top: star.top, 
+               left: star.left,
+               animationDuration: star.floatDuration,
+               animationDelay: star.floatDelay
             }}
-          ></div>
+          >
+             <div 
+               className={`bg-white rounded-full animate-twinkle ${star.size}`}
+               style={{ 
+                 opacity: star.opacity,
+                 animationDuration: star.duration,
+                 animationDelay: star.delay
+               }}
+             ></div>
+          </div>
         ))}
       </div>
 
       {/* 2. The Planet/Horizon Curve */}
-      {/* Adjusted positioning to frame content perfectly */}
       <div className="absolute top-[60%] sm:top-[55%] left-1/2 -translate-x-1/2 w-[200%] md:w-[130%] aspect-square rounded-[100%] z-0 pointer-events-none planet-curve transition-all duration-1000"></div>
 
       {/* 3. Atmospheric Glow (Behind text) */}
-      <div className="absolute top-[25%] left-1/2 -translate-x-1/2 w-[80%] md:w-[600px] h-[300px] bg-green-500/15 blur-[120px] rounded-full pointer-events-none z-0 mix-blend-screen"></div>
+      <div className="absolute top-[25%] left-1/2 -translate-x-1/2 w-[80%] md:w-[600px] h-[300px] bg-green-500/15 blur-[120px] rounded-full pointer-events-none z-0 mix-blend-screen animate-pulse-slow"></div>
       
       {/* 4. Second lighter glow for the "sunrise" effect right at the edge of the curve */}
       <div className="absolute top-[55%] left-1/2 -translate-x-1/2 w-[40%] h-[100px] bg-green-400/20 blur-[80px] rounded-full pointer-events-none z-0"></div>
