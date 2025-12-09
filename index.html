@@ -11,7 +11,7 @@
           extend: {
             colors: {
               brand: {
-                green: '#2e9e48', // A slightly muted but vibrant green
+                green: '#2e9e48',
                 dark: '#050505',
                 light: '#ffffff'
               }
@@ -81,12 +81,14 @@
         border-top: 1px solid rgba(74, 222, 128, 0.4);
       }
     </style>
-  <script type="importmap">
+<script type="importmap">
 {
   "imports": {
     "react/": "https://aistudiocdn.com/react@^19.2.1/",
     "react": "https://aistudiocdn.com/react@^19.2.1",
     "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.1/",
+    "@vitejs/plugin-react": "https://aistudiocdn.com/@vitejs/plugin-react@^5.1.2",
+    "vite": "https://aistudiocdn.com/vite@^7.2.7",
     "lucide-react": "https://aistudiocdn.com/lucide-react@^0.556.0"
   }
 }
@@ -94,5 +96,6 @@
 </head>
   <body>
     <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
   </body>
 </html>
